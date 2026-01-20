@@ -277,24 +277,24 @@ module "lambda_layer_s3" {
 # Lambda@Edge
 ##############
 
-module "lambda_at_edge" {
-  source = "../../"
+# module "lambda_at_edge" {
+#   source = "../../"
 
-  lambda_at_edge = true
+#   lambda_at_edge = true
 
-  function_name = "${random_pet.this.id}-lambda-at-edge"
-  description   = "My awesome lambda@edge function"
-  handler       = "index.lambda_handler"
-  runtime       = "python3.12"
+#   function_name = "${random_pet.this.id}-lambda-at-edge"
+#   description   = "My awesome lambda@edge function"
+#   handler       = "index.lambda_handler"
+#   runtime       = "python3.12"
 
-  source_path = "${path.module}/../fixtures/python-app1"
-  hash_extra  = "this string should be included in hash function to produce different filename for the same source" # this is also a build trigger if this changes
+#   source_path = "${path.module}/../fixtures/python-app1"
+#   hash_extra  = "this string should be included in hash function to produce different filename for the same source" # this is also a build trigger if this changes
 
-  tags = {
-    Module = "lambda-at-edge"
-    GSI="mih"
-  }
-}
+#   tags = {
+#     Module = "lambda-at-edge"
+#     GSI="mih"
+#   }
+# }
 
 ###############################################
 # Lambda Function with provisioned concurrency
@@ -319,53 +319,53 @@ module "lambda_with_provisioned_concurrency" {
 # Lambda Function with mixed trusted entities
 ###############################################
 
-module "lambda_with_mixed_trusted_entities" {
-  source = "../../"
+# module "lambda_with_mixed_trusted_entities" {
+#   source = "../../"
 
-  function_name = "${random_pet.this.id}-lambda-mixed-trusted-entities"
-  handler       = "index.lambda_handler"
-  runtime       = "python3.12"
+#   function_name = "${random_pet.this.id}-lambda-mixed-trusted-entities"
+#   handler       = "index.lambda_handler"
+#   runtime       = "python3.12"
 
-  source_path = "${path.module}/../fixtures/python-app1"
+#   source_path = "${path.module}/../fixtures/python-app1"
 
-  trusted_entities = [
-    "appsync.amazonaws.com",
-    {
-      type = "AWS",
-      identifiers = [
-        "arn:aws:iam::307990089504:root",
-      ]
-    },
-    {
-      type = "Service",
-      identifiers = [
-        "codedeploy.amazonaws.com",
-        "ecs.amazonaws.com"
-      ]
-    }
-  ]
-}
+#   trusted_entities = [
+#     "appsync.amazonaws.com",
+#     {
+#       type = "AWS",
+#       identifiers = [
+#         "arn:aws:iam::307990089504:root",
+#       ]
+#     },
+#     {
+#       type = "Service",
+#       identifiers = [
+#         "codedeploy.amazonaws.com",
+#         "ecs.amazonaws.com"
+#       ]
+#     }
+#   ]
+# }
 
 ##############################
 # Lambda Functions + for_each
 ##############################
 
-module "lambda_function_for_each" {
-  source = "../../"
+# module "lambda_function_for_each" {
+#   source = "../../"
 
-  for_each = toset(["dev", "uat"])
+#   for_each = toset(["dev", "uat"])
 
-  region = "us-east-1"
+#   region = "us-east-1"
 
-  function_name = "my-${each.value}"
-  description   = "My awesome lambda function"
-  handler       = "index.lambda_handler"
-  runtime       = "python3.12"
-  publish       = true
+#   function_name = "my-${each.value}"
+#   description   = "My awesome lambda function"
+#   handler       = "index.lambda_handler"
+#   runtime       = "python3.12"
+#   publish       = true
 
-  create_package         = false
-  local_existing_package = "${path.module}/../fixtures/python-zip/existing_package.zip"
-}
+#   create_package         = false
+#   local_existing_package = "${path.module}/../fixtures/python-zip/existing_package.zip"
+# }
 
 ####################################################
 # Lambda Function with package deploying externally
@@ -389,60 +389,60 @@ module "lambda_function_with_package_deploying_externally" {
 # Lambda Function no create log group permission
 ####################################################
 
-module "lambda_function_no_create_log_group_permission" {
-  source = "../../"
+# module "lambda_function_no_create_log_group_permission" {
+#   source = "../../"
 
-  function_name = "${random_pet.this.id}-lambda-no-create-log-group-permission"
-  handler       = "index.lambda_handler"
-  runtime       = "python3.12"
+#   function_name = "${random_pet.this.id}-lambda-no-create-log-group-permission"
+#   handler       = "index.lambda_handler"
+#   runtime       = "python3.12"
 
-  create_package         = false
-  local_existing_package = "../fixtures/python-zip/existing_package.zip"
+#   create_package         = false
+#   local_existing_package = "../fixtures/python-zip/existing_package.zip"
 
-  attach_create_log_group_permission = false
-}
+#   attach_create_log_group_permission = false
+# }
 
 ####################################################
 # Lambda Function with custom log group (existing)
 ####################################################
 
-module "lambda_function_with_custom_log_group" {
-  source = "../../"
+# module "lambda_function_with_custom_log_group" {
+#   source = "../../"
 
-  function_name = "${random_pet.this.id}-lambda-with-custom-log-group"
-  handler       = "index.lambda_handler"
-  runtime       = "python3.12"
+#   function_name = "${random_pet.this.id}-lambda-with-custom-log-group"
+#   handler       = "index.lambda_handler"
+#   runtime       = "python3.12"
 
-  create_package         = false
-  local_existing_package = "../fixtures/python-zip/existing_package.zip"
+#   create_package         = false
+#   local_existing_package = "../fixtures/python-zip/existing_package.zip"
 
-  use_existing_cloudwatch_log_group = true
+#   use_existing_cloudwatch_log_group = true
 
-  logging_log_group             = aws_cloudwatch_log_group.custom.name
-  logging_log_format            = "JSON"
-  logging_application_log_level = "INFO"
-  logging_system_log_level      = "DEBUG"
-}
+#   logging_log_group             = aws_cloudwatch_log_group.custom.name
+#   logging_log_format            = "JSON"
+#   logging_application_log_level = "INFO"
+#   logging_system_log_level      = "DEBUG"
+# }
 
 ####################################################################
 # Lambda Function with custom log group (automatically provisioned)
 ####################################################################
 
-module "lambda_function_with_custom_auto_log_group" {
-  source = "../../"
+# module "lambda_function_with_custom_auto_log_group" {
+#   source = "../../"
 
-  function_name = "${random_pet.this.id}-lambda-with-custom-auto-log-group"
-  handler       = "index.lambda_handler"
-  runtime       = "python3.12"
+#   function_name = "${random_pet.this.id}-lambda-with-custom-auto-log-group"
+#   handler       = "index.lambda_handler"
+#   runtime       = "python3.12"
 
-  create_package         = false
-  local_existing_package = "../fixtures/python-zip/existing_package.zip"
+#   create_package         = false
+#   local_existing_package = "../fixtures/python-zip/existing_package.zip"
 
-  logging_log_group             = "/example-auto/${random_pet.this.id}"
-  logging_log_format            = "JSON"
-  logging_application_log_level = "INFO"
-  logging_system_log_level      = "DEBUG"
-}
+#   logging_log_group             = "/example-auto/${random_pet.this.id}"
+#   logging_log_format            = "JSON"
+#   logging_application_log_level = "INFO"
+#   logging_system_log_level      = "DEBUG"
+# }
 
 ###########
 # Disabled
