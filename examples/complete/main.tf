@@ -194,28 +194,28 @@ module "lambda_function" {
 # Lambda Function (deploying existing package from local)
 ##########################################################
 
-module "lambda_function_existing_package_local" {
-  source = "../../"
+# module "lambda_function_existing_package_local" {
+#   source = "../../"
 
-  function_name = "${random_pet.this.id}-lambda-existing-package-local"
-  description   = "My awesome lambda function"
-  handler       = "index.lambda_handler"
-  runtime       = "python3.12"
-  publish       = true
+#   function_name = "${random_pet.this.id}-lambda-existing-package-local"
+#   description   = "My awesome lambda function"
+#   handler       = "index.lambda_handler"
+#   runtime       = "python3.12"
+#   publish       = true
 
-  create_package         = false
-  local_existing_package = "${path.module}/../fixtures/python-zip/existing_package.zip"
-  #  s3_existing_package = {
-  #    bucket = "humane-bear-bucket"
-  #    key = "builds/506df8bef5a4fb01883cce3673c9ff0ed88fb52e8583410e0cca7980a72211a0.zip"
-  #    version_id = null
-  #  }
+#   create_package         = false
+#   local_existing_package = "${path.module}/../fixtures/python-zip/existing_package.zip"
+#   #  s3_existing_package = {
+#   #    bucket = "humane-bear-bucket"
+#   #    key = "builds/506df8bef5a4fb01883cce3673c9ff0ed88fb52e8583410e0cca7980a72211a0.zip"
+#   #    version_id = null
+#   #  }
 
-  layers = [
-    module.lambda_layer_local.lambda_layer_arn,
-    module.lambda_layer_s3.lambda_layer_arn,
-  ]
-}
+#   layers = [
+#     module.lambda_layer_local.lambda_layer_arn,
+#     module.lambda_layer_s3.lambda_layer_arn,
+#   ]
+# }
 
 #################################
 # Lambda Layer (storing locally)
@@ -300,20 +300,20 @@ module "lambda_layer_s3" {
 # Lambda Function with provisioned concurrency
 ###############################################
 
-module "lambda_with_provisioned_concurrency" {
-  source = "../../"
+# module "lambda_with_provisioned_concurrency" {
+#   source = "../../"
 
-  function_name = "${random_pet.this.id}-lambda-provisioned"
-  handler       = "index.lambda_handler"
-  runtime       = "python3.12"
+#   function_name = "${random_pet.this.id}-lambda-provisioned"
+#   handler       = "index.lambda_handler"
+#   runtime       = "python3.12"
 
-  source_path = "${path.module}/../fixtures/python-app1"
-  publish     = true
+#   source_path = "${path.module}/../fixtures/python-app1"
+#   publish     = true
 
-  hash_extra = "hash-extra-lambda-provisioned"
+#   hash_extra = "hash-extra-lambda-provisioned"
 
-  provisioned_concurrent_executions = -1 # 2
-}
+#   provisioned_concurrent_executions = -1 # 2
+# }
 
 ###############################################
 # Lambda Function with mixed trusted entities
@@ -372,18 +372,18 @@ module "lambda_with_provisioned_concurrency" {
 # (e.g., using separate CI/CD pipeline)
 ####################################################
 
-module "lambda_function_with_package_deploying_externally" {
-  source = "../../"
+# module "lambda_function_with_package_deploying_externally" {
+#   source = "../../"
 
-  function_name = "${random_pet.this.id}-lambda-with-package-deploying-externally"
-  handler       = "index.lambda_handler"
-  runtime       = "python3.12"
+#   function_name = "${random_pet.this.id}-lambda-with-package-deploying-externally"
+#   handler       = "index.lambda_handler"
+#   runtime       = "python3.12"
 
-  create_package         = false
-  local_existing_package = "../fixtures/python-zip/existing_package.zip"
+#   create_package         = false
+#   local_existing_package = "../fixtures/python-zip/existing_package.zip"
 
-  ignore_source_code_hash = true
-}
+#   ignore_source_code_hash = true
+# }
 
 ####################################################
 # Lambda Function no create log group permission
