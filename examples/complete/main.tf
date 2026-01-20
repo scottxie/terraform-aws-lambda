@@ -38,6 +38,7 @@ module "lambda_function" {
   s3_object_tags = {
     S3ObjectName = "lambda1"
     Override     = "true"
+    GSI="mih"
   }
 
   artifacts_dir = "${path.root}/.terraform/lambda-builds/"
@@ -64,14 +65,14 @@ module "lambda_function" {
       principal        = "config.amazonaws.com"
       principal_org_id = data.aws_organizations_organization.this.id
     }
-    APIGatewayAny = {
-      service    = "apigateway"
-      source_arn = "arn:aws:execute-api:us-east-1:${data.aws_caller_identity.current.account_id}:aqnku8akd0/*/*/*"
-    },
-    APIGatewayDevPost = {
-      service    = "apigateway"
-      source_arn = "arn:aws:execute-api:us-east-1:${data.aws_caller_identity.current.account_id}:aqnku8akd0/dev/POST/*"
-    },
+    # APIGatewayAny = {
+    #   service    = "apigateway"
+    #   source_arn = "arn:aws:execute-api:us-east-1:${data.aws_caller_identity.current.account_id}:aqnku8akd0/*/*/*"
+    # },
+    # APIGatewayDevPost = {
+    #   service    = "apigateway"
+    #   source_arn = "arn:aws:execute-api:us-east-1:${data.aws_caller_identity.current.account_id}:aqnku8akd0/dev/POST/*"
+    # },
     OneRule = {
       principal  = "events.amazonaws.com"
       source_arn = "arn:aws:events:us-east-1:${data.aws_caller_identity.current.account_id}:rule/RunDaily"
@@ -185,6 +186,7 @@ module "lambda_function" {
 
   tags = {
     Module = "lambda1"
+    GSI="mih"
   }
 }
 
@@ -290,6 +292,7 @@ module "lambda_at_edge" {
 
   tags = {
     Module = "lambda-at-edge"
+    GSI="mih"
   }
 }
 
@@ -350,7 +353,7 @@ module "lambda_with_mixed_trusted_entities" {
 module "lambda_function_for_each" {
   source = "../../"
 
-  for_each = toset(["dev", "staging", "prod"])
+  for_each = toset(["dev", "uat"])
 
   region = "us-east-1"
 
